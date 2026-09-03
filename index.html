@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chilukamarri Vignesh Chary | Data Analyst & AI Engineer</title>
+  <meta name="description" content="Portfolio of Chilukamarri Vignesh Chary — Data Analyst and AI Engineer specializing in SQL relational modeling, Power BI dashboards, and Production RAG systems." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00f2fe',
+              blue: '#4facfe',
+              violet: '#7f5af0',
+              fuchsia: '#f72585',
+              dark: '#080a12',
+              card: '#0f1322',
+              border: 'rgba(255, 255, 255, 0.08)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(15, 19, 34, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 242, 254, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -10px rgba(0, 242, 254, 0.15);
+    }
+
+    #spotlight {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(79, 172, 254, 0.08), transparent 80%);
+    }
+
+    .floating-platform {
+      background: radial-gradient(ellipse at center, rgba(14, 30, 70, 0.95) 0%, rgba(8, 18, 48, 0.85) 60%, rgba(0, 242, 254, 0.25) 100%);
+      box-shadow: 0 0 16px 2px rgba(0, 242, 254, 0.35), inset 0 0 8px rgba(0, 242, 254, 0.3);
+      border: 1.5px solid rgba(0, 242, 254, 0.4);
+      transform: rotateX(65deg);
+    }
+
+    /* Custom Chat Scrollbar */
+    .chat-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-200 antialiased selection:bg-brand-cyan selection:text-black relative">
+
+  <!-- Interactive Spotlight -->
+  <div id="spotlight"></div>
+
+  <!-- Ambient Lights & Grid Background -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-brand-cyan/20 rounded-full blur-[140px]"></div>
+    <div class="absolute top-1/2 -right-20 w-[28rem] h-[28rem] bg-brand-violet/20 rounded-full blur-[150px]"></div>
+    <div class="absolute -bottom-20 left-10 w-96 h-96 bg-brand-fuchsia/15 rounded-full blur-[140px]"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-brand-dark/80 border-b border-brand-border">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-extrabold text-xl tracking-wide text-white flex items-center gap-1">
+        Vignesh<span class="w-1.5 h-1.5 rounded-full bg-brand-cyan"></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-brand-cyan transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-brand-cyan transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-brand-cyan transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-brand-cyan transition-colors">Contact</a>
+      </nav>
+      <a href="#contact" class="text-xs font-semibold px-4 py-2 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan hover:bg-brand-cyan hover:text-black transition-all">
+        Get In Touch
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-12 pb-24">
+    
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 border-b border-brand-border">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 text-xs font-semibold text-brand-cyan mb-8 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+        Available for Data & AI Roles • Hyderabad, India
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-normal text-white leading-[1.12] mb-6">
+        Chilukamarri <br class="hidden sm:block" />
+        <span class="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-fuchsia bg-clip-text text-transparent">
+          Vignesh Chary
+        </span>
+      </h1>
+
+      <p class="text-slate-300 text-lg sm:text-xl max-w-2xl font-normal leading-relaxed mb-10">
+        Data Analyst & AI Engineer. Transforming 100K+ relational rows into high-performance SQL architectures, executive Power BI systems, and production-grade RAG pipelines.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-16">
+        <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-blue text-black font-semibold text-sm hover:opacity-90 transition-opacity">
+          View Projects
+        </a>
+        <a href="https://github.com/vignesh6618" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-brand-border glass-card text-white font-semibold text-sm hover:border-brand-cyan/60 transition-all flex items-center gap-2">
+          <span>GitHub</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/chilukamarri-vignesh-chary" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-brand-border glass-card text-brand-cyan font-semibold text-sm hover:border-brand-cyan/60 transition-all flex items-center gap-2">
+          <span>LinkedIn</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-brand-border">
+        <div class="p-4 rounded-xl border border-brand-border/60 bg-brand-card/40">
+          <div class="font-display text-3xl font-extrabold text-brand-cyan">100K+</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">Records Modeled</div>
+        </div>
+        <div class="p-4 rounded-xl border border-brand-border/60 bg-brand-card/40">
+          <div class="font-display text-3xl font-extrabold text-brand-blue">40%</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">SQL Latency Cut</div>
+        </div>
+        <div class="p-4 rounded-xl border border-brand-border/60 bg-brand-card/40">
+          <div class="font-display text-3xl font-extrabold text-brand-violet">1.00</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">RAG Context Recall</div>
+        </div>
+        <div class="p-4 rounded-xl border border-brand-border/60 bg-brand-card/40">
+          <div class="font-display text-3xl font-extrabold text-brand-fuchsia">8.7K+</div>
+          <div class="text-xs text-slate-400 font-medium uppercase tracking-wider mt-1">Entities Analyzed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 border-b border-brand-border">
+      <div class="mb-12">
+        <span class="text-xs uppercase font-bold tracking-widest text-brand-cyan">Proof of Work</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured Case Studies</h2>
+      </div>
+
+      <div class="grid gap-8">
+        <!-- Project 1: RAG -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-brand-violet/20 text-brand-violet border border-brand-violet/30">Generative AI • LangChain</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-2">AI Business Development Assistant (Hybrid RAG Engine)</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/vignesh6618/ai-business-assistant" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-brand-cyan transition-all">
+                GitHub Repo
+              </a>
+              <a href="https://ai-business-assistant-vignesh.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-gradient-to-r from-brand-cyan to-brand-blue text-black hover:opacity-90 transition-all flex items-center gap-1.5">
+                <span>Live App</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Full-stack document intelligence platform featuring live dual-pane PDF rendering. Engineered a hybrid retrieval mechanism pairing dense vector search with sparse lexical matching via Reciprocal Rank Fusion (RRF).
+          </p>
+          <ul class="space-y-1.5 text-xs text-slate-400 list-disc list-inside mb-6">
+            <li>Achieved 1.00 Context Recall, 0.90 Answer Relevancy, and 0.83 Faithfulness verified using an automated LLM-as-a-Judge offline harness.</li>
+            <li>Enforced strict prompt heuristics to eliminate hallucination drift across dense financial filings.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-brand-cyan">
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">LangChain</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">ChromaDB</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Streamlit</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Groq</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Hybrid RRF</span>
+          </div>
+        </article>
+
+        <!-- Project 2: SQL -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/30">Relational Modeling • SQL Optimization</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-2">Olist E-Commerce Analytics Engine</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/vignesh6618/olist-ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-brand-cyan transition-all">
+                GitHub Repo
+              </a>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Analyzed 100K+ transactional records via multi-table queries, CTEs, and window functions to resolve 25+ core business questions regarding average order value (AOV), fulfillment delays, and unit margins.
+          </p>
+          <ul class="space-y-1.5 text-xs text-slate-400 list-disc list-inside mb-6">
+            <li>Cut query execution time by 40% (8.0s down to 4.8s) via strategic B-tree indexing and join predicate refactoring.</li>
+            <li>Identified top 5 revenue-driving categories and uncovered fulfillment bottlenecks.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-brand-blue">
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">MySQL</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">CTEs</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Window Functions</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">B-Tree Indexing</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Power BI -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-brand-fuchsia/20 text-brand-fuchsia border border-brand-fuchsia/30">BI Architecture • Power BI</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-2">Zomato Restaurant Analytics Dashboard</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/vignesh6618/zomato-powerbi-dashboard" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-brand-fuchsia transition-all">
+                GitHub Repo
+              </a>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Interactive dashboard architecture tracking 8,743 restaurants across cities, integrating dynamic cross-filtering and drill-down KPIs for ratings, pricing tiers, and service features.
+          </p>
+          <ul class="space-y-1.5 text-xs text-slate-400 list-disc list-inside mb-6">
+            <li>Cleaned multimodal records in Power Query, boosting baseline data accuracy by 25%.</li>
+            <li>Engineered custom DAX measures for comparative market share and multi-variable pricing distributions.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-brand-fuchsia">
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Power BI</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">DAX Formulas</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">Power Query</span>
+            <span class="px-2.5 py-1 rounded bg-brand-dark/80 border border-brand-border">ETL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 border-b border-brand-border">
+      <span class="text-xs uppercase font-bold tracking-widest text-brand-cyan">Capabilities</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-10">Technical Arsenal</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-display font-bold text-brand-cyan mb-4">Data & Databases</h3>
+          <ul class="space-y-2 text-xs text-slate-300 font-medium">
+            <li>• SQL (MySQL)</li>
+            <li>• Advanced Excel & Power Query</li>
+            <li>• Relational Data Modeling</li>
+            <li>• ETL Workflows & Cleaning</li>
+            <li>• KPI Metric Trees</li>
+            <li>• Exploratory Data Analysis (EDA)</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-display font-bold text-brand-blue mb-4">BI & Visualization</h3>
+          <ul class="space-y-2 text-xs text-slate-300 font-medium">
+            <li>• Power BI (DAX, Modeling)</li>
+            <li>• Tableau</li>
+            <li>• Interactive Dashboards</li>
+            <li>• Drill-through Reporting</li>
+            <li>• Data Storytelling</li>
+            <li>• Stakeholder Reporting</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-display font-bold text-brand-violet mb-4">Generative AI & LLMs</h3>
+          <ul class="space-y-2 text-xs text-slate-300 font-medium">
+            <li>• RAG Architecture</li>
+            <li>• LangChain Framework</li>
+            <li>• ChromaDB Vector Storage</li>
+            <li>• Hybrid Search & RRF</li>
+            <li>• LLM-as-a-Judge Evaluation</li>
+            <li>• Prompt Engineering</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-display font-bold text-brand-fuchsia mb-4">Code & Environment</h3>
+          <ul class="space-y-2 text-xs text-slate-300 font-medium">
+            <li>• Python (Pandas, NumPy)</li>
+            <li>• Matplotlib & Seaborn</li>
+            <li>• Streamlit Web Apps</li>
+            <li>• MySQL Workbench</li>
+            <li>• Git & GitHub</li>
+            <li>• VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="py-20 border-b border-brand-border">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-brand-cyan">Career</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-1 mb-8">Work History</h2>
+          
+          <div class="border-l border-brand-border pl-6 space-y-8 relative">
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-brand-cyan absolute -left-[31px] top-1.5 ring-4 ring-brand-dark"></span>
+              <span class="text-xs text-brand-cyan font-mono font-semibold">Jun 2026 – Jul 2026</span>
+              <h3 class="font-display text-lg font-bold text-white mt-1">AI Data Analyst Intern</h3>
+              <div class="text-xs text-slate-400 mb-3">InAmigos Foundation (Remote)</div>
+              <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                <li>Evaluated donor acquisition trends and retention metrics to formulate 5 actionable NGO growth strategies.</li>
+                <li>Audited and normalized survey datasets across 7 sections, ensuring 100% data integrity.</li>
+                <li>Authored structured executive reports adopted for subsequent funding and operational cycles.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-brand-blue">Background</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-1 mb-8">Education & Credentials</h2>
+          
+          <div class="space-y-6">
+            <div class="glass-card rounded-xl p-5">
+              <span class="text-xs text-brand-blue font-mono font-semibold">2022 – 2026</span>
+              <h3 class="font-display text-base font-bold text-white mt-1">B.Tech in Computer Science (AI & ML)</h3>
+              <p class="text-xs text-slate-400">Nalla Narasimha Reddy Education Group of Institutions</p>
+            </div>
+
+            <div class="glass-card rounded-xl p-5">
+              <h3 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-3">Certifications</h3>
+              <ul class="text-xs text-slate-300 space-y-2">
+                <li>• <strong>Data Analytics Certification</strong> — Novi Tech R&D (Jan 2026)</li>
+                <li>• <strong>Data Analytics Simulation</strong> — Tata IQ / Forage (Jan 2026)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 text-center">
+      <div class="max-w-2xl mx-auto">
+        <span class="text-xs uppercase font-bold tracking-widest text-brand-cyan">Connect</span>
+        <h2 class="font-display text-4xl font-extrabold text-white mt-2 mb-4">Let’s Build Data Solutions.</h2>
+        <p class="text-slate-400 text-sm mb-8">
+          Available for AI Engineering, Data Analyst roles, and consulting projects.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <!-- Copy Email Button with Visual Feedback -->
+          <button 
+            id="copy-email-btn"
+            onclick="copyEmailToClipboard(this)" 
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-violet text-black font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-cyan-500/10 active:scale-95">
+            <svg id="copy-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span id="copy-text">chilukamarrivigneshchary@gmail.com</span>
+          </button>
+
+          <!-- Call Button -->
+          <a href="tel:+919392559296" class="px-6 py-3 rounded-xl border border-brand-border glass-card text-white text-sm font-semibold hover:border-brand-cyan transition-colors">
+            +91 9392559296
+          </a>
+
+          <!-- LinkedIn Link -->
+          <a href="https://linkedin.com/in/chilukamarri-vignesh-chary" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-brand-border glass-card text-brand-cyan text-sm font-semibold hover:border-brand-cyan transition-colors flex items-center gap-2">
+            <span>LinkedIn Profile</span>
+          </a>
+
+          <!-- GitHub Profile Link -->
+          <a href="https://github.com/vignesh6618" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl border border-brand-border glass-card text-slate-200 text-sm font-semibold hover:border-brand-cyan transition-colors flex items-center gap-2">
+            <span>GitHub (@vignesh6618)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-brand-border py-8 text-center text-xs text-slate-500 relative z-10">
+    © 2026 Chilukamarri Vignesh Chary. Built for speed and high-level polish.
+  </footer>
+
+  <!-- ============================================================== -->
+  <!-- OPT-IN AI COMPANION + REAL-TIME CHAT ASSISTANT                 -->
+  <!-- ============================================================== -->
+  
+  <!-- Default Opt-In Toggle Pill -->
+  <button id="toggle-assistant-btn" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-brand-cyan/40 bg-brand-dark/95 backdrop-blur-md text-brand-cyan text-xs font-bold hover:bg-brand-cyan hover:text-black transition-all shadow-[0_0_25px_rgba(0,242,254,0.25)] group cursor-pointer">
+    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+    <span>⚡ Click to meet my AI Assistant</span>
+  </button>
+
+  <!-- Complete Interactive Companion + Chat Widget -->
+  <div id="ai-assistant-wrapper" class="fixed bottom-6 right-6 z-50 items-end gap-3 transition-all duration-300" style="display: none;">
+    
+    <!-- Chat Drawer -->
+    <div id="chat-drawer" class="w-80 sm:w-96 glass-card rounded-2xl p-4 flex flex-col border border-brand-cyan/30 shadow-2xl shadow-cyan-950/40">
+      <div class="flex items-center justify-between pb-3 border-b border-brand-border mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-xs font-bold font-display text-white">Vignesh AI Copilot</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20">Active</span>
+        </div>
+        <button id="close-assistant-btn" class="text-slate-400 hover:text-white text-xs p-1 rounded hover:bg-slate-800 transition-colors" title="Close Assistant">
+          ✕
+        </button>
+      </div>
+
+      <!-- Quick Suggested Chips -->
+      <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 no-scrollbar text-[11px]">
+        <button class="chip-btn shrink-0 px-2.5 py-1 rounded-full border border-slate-700 bg-slate-800/60 text-slate-300 hover:border-brand-cyan hover:text-brand-cyan transition-colors" data-query="Tell me about the RAG engine project">
+          🤖 RAG Engine
+        </button>
+        <button class="chip-btn shrink-0 px-2.5 py-1 rounded-full border border-slate-700 bg-slate-800/60 text-slate-300 hover:border-brand-cyan hover:text-brand-cyan transition-colors" data-query="Explain the Olist SQL analysis">
+          📊 SQL Optimization
+        </button>
+        <button class="chip-btn shrink-0 px-2.5 py-1 rounded-full border border-slate-700 bg-slate-800/60 text-slate-300 hover:border-brand-cyan hover:text-brand-cyan transition-colors" data-query="I need Vignesh's phone number and email">
+          📬 Contact
+        </button>
+      </div>
+
+      <!-- Chat History Stream -->
+      <div id="chat-messages" class="chat-scroll h-48 overflow-y-auto space-y-2.5 text-xs pr-1 mb-3">
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-brand-border text-slate-300">
+          👋 Hi! I'm Vignesh's portfolio assistant. Ask me anything about his SQL benchmarks, RAG engine, Power BI dashboards, or how to contact him!
+        </div>
+      </div>
+
+      <!-- Input Field -->
+      <form id="chat-form" class="flex gap-2">
+        <input id="chat-input" type="text" placeholder="Ask a question..." class="flex-1 bg-brand-dark/90 border border-brand-border focus:border-brand-cyan rounded-xl px-3 py-2 text-xs text-white outline-none transition-colors" autocomplete="off" />
+        <button type="submit" class="px-3 py-2 bg-gradient-to-r from-brand-cyan to-brand-blue text-black font-bold text-xs rounded-xl hover:opacity-90 transition-opacity">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Scaled-Down Mini Robot Anchor -->
+    <div id="ai-companion" class="relative select-none pointer-events-none self-end" style="width: 105px; height: 135px;">
+      
+      <!-- Circular Dark Blue Floating Platform -->
+      <div id="robot-platform" class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-20 h-6 rounded-full floating-platform transition-all duration-300 pointer-events-none opacity-100"></div>
+
+      <!-- Robot Body (Rotates to Cursor) -->
+      <div id="robot-tilt" class="w-full h-full transition-transform duration-200 ease-out will-change-transform">
+        
+        <!-- Physics Box -->
+        <div id="robot-physics" class="relative w-full h-full pointer-events-auto cursor-pointer" title="Click me!">
+
+          <!-- Thruster Flame (Active ONLY on Up-Rocket) -->
+          <div id="jet-flame" class="absolute bottom-3 left-1/2 -translate-x-1/2 w-5 h-8 bg-gradient-to-b from-cyan-300 via-sky-500 to-transparent rounded-full blur-md opacity-0 transition-all duration-150"></div>
+          
+          <!-- Particle Canvas -->
+          <canvas id="jet-particles" class="absolute -bottom-6 left-1/2 -translate-x-1/2 pointer-events-none" width="80" height="70"></canvas>
+
+          <!-- Dizzy Stars -->
+          <div id="dizzy-stars" class="absolute -top-3 left-0 w-full h-8 pointer-events-none hidden">
+            <div class="relative w-full h-full animate-[spin_1.2s_linear_infinite]">
+              <span class="absolute left-2 top-0 text-amber-300 text-xs font-bold animate-pulse">★</span>
+              <span class="absolute right-2 top-1 text-yellow-200 text-[10px] font-bold animate-pulse">★</span>
+              <span class="absolute left-1/2 -top-1 text-amber-400 text-sm font-bold animate-pulse">★</span>
+            </div>
+          </div>
+
+          <!-- Scalable Mini Vector Robot -->
+          <svg viewBox="0 0 200 240" class="w-full h-full drop-shadow-[0_12px_22px_rgba(0,0,0,0.6)]">
+            <defs>
+              <linearGradient id="rBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </linearGradient>
+
+              <radialGradient id="rScreenGrad" cx="50%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#020617"/>
+              </radialGradient>
+
+              <filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Arms -->
+            <g id="arm-left" class="origin-[65px_110px] transition-transform duration-300">
+              <path d="M 52 110 C 35 125 30 160 45 175 C 55 185 68 175 62 155 C 58 140 60 120 70 110 Z" fill="url(#rBodyGrad)"/>
+            </g>
+            <g id="arm-right" class="origin-[135px_110px] transition-transform duration-300">
+              <path d="M 148 110 C 165 125 170 160 155 175 C 145 185 132 175 138 155 C 142 140 140 120 130 110 Z" fill="url(#rBodyGrad)"/>
+            </g>
+
+            <!-- Torso -->
+            <g id="r-torso">
+              <path d="M 85 96 L 115 96 C 118 106 82 106 85 96 Z" fill="#475569"/>
+              <path d="M 64 110 C 60 145 70 195 100 195 C 130 195 140 145 136 110 C 130 100 70 100 64 110 Z" fill="url(#rBodyGrad)"/>
+              <path d="M 75 145 L 88 145 L 92 155 L 108 155 L 112 145 L 125 145" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Head & Visor -->
+            <g id="r-head" class="transition-transform duration-150 origin-[100px_70px]">
+              <path d="M 88 22 C 88 16 112 16 112 22 Z" fill="#94a3b8"/>
+              <rect x="36" y="48" width="14" height="30" rx="7" fill="#64748b"/>
+              <rect x="150" y="48" width="14" height="30" rx="7" fill="#64748b"/>
+
+              <rect x="46" y="20" width="108" height="84" rx="38" fill="url(#rBodyGrad)"/>
+              <rect x="48" y="22" width="104" height="80" rx="36" fill="#f8fafc" opacity="0.6"/>
+
+              <rect x="55" y="32" width="90" height="58" rx="22" fill="url(#rScreenGrad)"/>
+              <path d="M 64 42 C 75 36 125 36 136 42" stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- Normal Visor Face -->
+              <g id="face-normal" filter="url(#rGlow)">
+                <ellipse id="eye-left" cx="80" cy="56" rx="9" ry="8" fill="#00f2fe" class="transition-all duration-150"/>
+                <ellipse id="eye-right" cx="120" cy="56" rx="9" ry="8" fill="#00f2fe" class="transition-all duration-150"/>
+                <path id="robot-mouth" d="M 94 66 Q 100 72 106 66" fill="none" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Falling Scared Visor -->
+              <g id="face-falling" class="hidden" filter="url(#rGlow)">
+                <ellipse cx="80" cy="54" rx="9" ry="10" fill="#00f2fe"/>
+                <ellipse cx="120" cy="54" rx="9" ry="10" fill="#00f2fe"/>
+                <ellipse cx="100" cy="70" rx="6" ry="7" fill="#00f2fe"/>
+              </g>
+
+              <!-- Dizzy Visor -->
+              <g id="face-dizzy" class="hidden" stroke="#f72585" stroke-width="2.5" stroke-linecap="round">
+                <line x1="74" y1="50" x2="86" y2="62"/>
+                <line x1="86" y1="50" x2="74" y2="62"/>
+                <line x1="114" y1="50" x2="126" y2="62"/>
+                <line x1="126" y1="50" x2="114" y2="62"/>
+                <path d="M 92 70 Q 96 64 100 70 T 108 70" fill="none"/>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Floating Hearts Container -->
+          <div id="fx-spawner" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Mouse Spotlight
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.setProperty('--x', `${e.clientX}px`);
+      spotlight.style.setProperty('--y', `${e.clientY}px`);
+    });
+
+    // 2. Toggle Assistant Open/Close
+    const toggleBtn = document.getElementById('toggle-assistant-btn');
+    const assistantWrapper = document.getElementById('ai-assistant-wrapper');
+    const closeBtn = document.getElementById('close-assistant-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      toggleBtn.style.display = 'none';
+      assistantWrapper.style.display = 'flex';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      assistantWrapper.style.display = 'none';
+      toggleBtn.style.display = 'flex';
+    });
+
+    // 3. Email Clipboard Copy Function
+    function copyEmailToClipboard(btn) {
+      const email = 'chilukamarrivigneshchary@gmail.com';
+      const textSpan = document.getElementById('copy-text');
+      const icon = document.getElementById('copy-icon');
+
+      navigator.clipboard.writeText(email).then(() => {
+        textSpan.innerText = 'Copied to Clipboard!';
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>';
+        btn.classList.add('ring-2', 'ring-cyan-300');
+
+        setTimeout(() => {
+          textSpan.innerText = email;
+          icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>';
+          btn.classList.remove('ring-2', 'ring-cyan-300');
+        }, 2200);
+      }).catch(() => {
+        window.location.href = `mailto:${email}`;
+      });
+    }
+
+    // 4. High-Intelligence Rule & Scoring NLP Knowledge Engine
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    const chipBtns = document.querySelectorAll('.chip-btn');
+
+    const KNOWLEDGE_BASE = [
+      {
+        id: 'contact',
+        weightBoostWords: ['phone', 'mobile', 'call', 'number', 'whatsapp', 'cell', 'email', 'mail', 'reach', 'contact', 'hire'],
+        tokens: ['contact', 'email', 'phone', 'mobile', 'call', 'number', 'whatsapp', 'cell', 'reach', 'hire', 'talk', 'touch', 'connect', 'interview'],
+        reply: "You can reach Vignesh directly by phone/WhatsApp at +91 9392559296 or via email at chilukamarrivigneshchary@gmail.com. You can also connect via LinkedIn at linkedin.com/in/chilukamarri-vignesh-chary!"
+      },
+      {
+        id: 'rag',
+        weightBoostWords: ['rag', 'retrieval', 'hybrid', 'rrf', 'langchain', 'chromadb', 'groq', 'document', 'faithfulness', 'recall'],
+        tokens: ['rag', 'hybrid', 'retrieval', 'rrf', 'langchain', 'chromadb', 'groq', 'assistant', 'document', 'pdf', 'llm', 'judge', 'recall', 'hallucination', 'relevancy', 'faithfulness'],
+        reply: "Vignesh built an AI Business Development Assistant featuring a Hybrid RAG engine (combining dense vectors + sparse lexical search via RRF) using LangChain, ChromaDB, and Groq with dual-pane PDF rendering. It scored 1.00 Context Recall and 0.90 Answer Relevancy on dense financial filings using an offline LLM-as-a-Judge harness."
+      },
+      {
+        id: 'sql',
+        weightBoostWords: ['olist', 'sql', 'mysql', 'query', 'indexing', 'runtime', 'latency', 'cte', 'ecommerce'],
+        tokens: ['sql', 'olist', 'ecommerce', 'query', 'queries', 'mysql', 'database', 'latency', 'runtime', 'speed', 'optimization', 'optimize', 'index', 'indexing', 'b-tree', 'cte', 'window', 'bottleneck', 'aov'],
+        reply: "For the Olist E-Commerce project, Vignesh analyzed 100K+ transactional records via multi-table queries, CTEs, and window functions to answer 25+ business questions on AOV, delivery bottlenecks, and margins. He reduced query execution time by 40% (8.0s down to 4.8s) through B-tree indexing and join predicate refactoring."
+      },
+      {
+        id: 'powerbi',
+        weightBoostWords: ['zomato', 'powerbi', 'dashboard', 'dax', 'tableau', 'bi'],
+        tokens: ['zomato', 'powerbi', 'power bi', 'dashboard', 'dax', 'tableau', 'restaurant', 'visualization', 'visual', 'analytics dashboard', 'drill-through', 'power query'],
+        reply: "Vignesh designed an interactive Power BI dashboard tracking 8,743 restaurants across cities. He formulated custom DAX measures for dynamic market share and pricing distribution, and cleaned multimodal records using Power Query to boost baseline data accuracy by 25%."
+      },
+      {
+        id: 'experience',
+        weightBoostWords: ['intern', 'internship', 'inamigos', 'experience', 'work', 'job', 'foundation'],
+        tokens: ['experience', 'intern', 'internship', 'inamigos', 'work', 'job', 'company', 'foundation', 'ngo', 'role', 'history'],
+        reply: "Vignesh completed an AI Data Analyst Internship at InAmigos Foundation (Remote). He normalized survey datasets across 7 sections with 100% data integrity, evaluated donor acquisition trends, and created standardized documentation templates adopted for leadership funding cycles."
+      },
+      {
+        id: 'skills',
+        weightBoostWords: ['skills', 'stack', 'technologies', 'tools', 'languages', 'tech'],
+        tokens: ['skills', 'skill', 'stack', 'tech', 'technologies', 'tools', 'python', 'pandas', 'numpy', 'libraries', 'environment', 'workbench', 'git', 'github', 'eda'],
+        reply: "Vignesh's technical arsenal includes SQL (MySQL), Advanced Excel & Power Query, Python (Pandas, NumPy, Seaborn), Power BI (DAX), Tableau, LangChain, ChromaDB, Streamlit, and Git."
+      },
+      {
+        id: 'education',
+        weightBoostWords: ['education', 'degree', 'btech', 'college', 'university', 'nnrg', 'academics'],
+        tokens: ['education', 'degree', 'btech', 'b.tech', 'college', 'school', 'university', 'study', 'nnrg', 'academics', 'graduate', 'graduation', 'cgpa'],
+        reply: "Vignesh is pursuing his B.Tech in Computer Science (AI & ML) at Nalla Narasimha Reddy Education Group of Institutions (2022–2026) in Hyderabad, India."
+      },
+      {
+        id: 'certifications',
+        weightBoostWords: ['certifications', 'certified', 'certificates', 'novi', 'forage', 'tata'],
+        tokens: ['certifications', 'certification', 'certificate', 'certified', 'novi', 'tata', 'forage', 'simulation', 'credential', 'credentials'],
+        reply: "Vignesh holds verified credentials in Data Analytics from Novi Tech R&D (Jan 2026) and completed the Tata IQ Data Analytics Simulation via Forage (Jan 2026)."
+      },
+      {
+        id: 'location',
+        weightBoostWords: ['location', 'city', 'where', 'living', 'hyderabad', 'relocate', 'based'],
+        tokens: ['location', 'city', 'country', 'where', 'live', 'living', 'hyderabad', 'india', 'based', 'place', 'relocate'],
+        reply: "Vignesh is based in Hyderabad, India, and is open to on-site, hybrid, or remote opportunities worldwide."
+      },
+      {
+        id: 'greetings',
+        weightBoostWords: ['hello', 'hi', 'hey', 'greetings'],
+        tokens: ['hello', 'hi', 'hey', 'who are you', 'what are you', 'howdy', 'greetings', 'help'],
+        reply: "Hello! I am Vignesh's intelligent portfolio copilot. Ask me about his RAG system, SQL runtime optimization, Power BI analytics, or request his direct contact info!"
+      }
+    ];
+
+    function appendMessage(sender, text) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = sender === 'user' 
+        ? 'p-2.5 rounded-xl bg-brand-cyan/20 border border-brand-cyan/40 text-brand-cyan ml-4 text-right font-medium' 
+        : 'p-3 rounded-xl bg-slate-800/90 border border-brand-border text-slate-200 mr-4 leading-relaxed';
+      msgDiv.innerText = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function processQuery(query) {
+      if (!query || !query.trim()) return;
+      appendMessage('user', query);
+
+      const normalizedQuery = query.toLowerCase().replace(/[^\w\s]/gi, ' ');
+      const words = normalizedQuery.split(/\s+/).filter(w => w.length > 0);
+
+      let bestMatch = null;
+      let highestScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+
+        for (const token of item.tokens) {
+          if (token.includes(' ')) {
+            if (normalizedQuery.includes(token)) score += 5;
+          } else {
+            for (const w of words) {
+              if (w === token) score += 3;
+            }
+          }
+        }
+
+        for (const boostWord of item.weightBoostWords) {
+          if (words.includes(boostWord)) score += 6;
+        }
+
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      let responseText = "";
+      if (highestScore >= 3 && bestMatch) {
+        responseText = bestMatch.reply;
+      } else {
+        responseText = "I can share details about Vignesh's 40% SQL query optimization, 1.00 Recall RAG engine, Power BI dashboards, technical skills, or provide his direct phone number and email. What would you like to explore?";
+      }
+
+      setTimeout(() => {
+        appendMessage('bot', responseText);
+      }, 300);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value;
+      chatInput.value = '';
+      processQuery(val);
+    });
+
+    chipBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        processQuery(btn.getAttribute('data-query'));
+      });
+    });
+
+    // 5. Robot Companion Animations & Scroll Physics
+    (function() {
+      const companion = document.getElementById('ai-companion');
+      const tiltContainer = document.getElementById('robot-tilt');
+      const physicsContainer = document.getElementById('robot-physics');
+      const platform = document.getElementById('robot-platform');
+      const armLeft = document.getElementById('arm-left');
+      const armRight = document.getElementById('arm-right');
+      const head = document.getElementById('r-head');
+      const eyeL = document.getElementById('eye-left');
+      const eyeR = document.getElementById('eye-right');
+      const mouth = document.getElementById('robot-mouth');
+      const faceNormal = document.getElementById('face-normal');
+      const faceFalling = document.getElementById('face-falling');
+      const faceDizzy = document.getElementById('face-dizzy');
+      const dizzyStars = document.getElementById('dizzy-stars');
+      const jetFlame = document.getElementById('jet-flame');
+      const fxSpawner = document.getElementById('fx-spawner');
+
+      const canvas = document.getElementById('jet-particles');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let isRocketingUp = false;
+
+      function spawnThrustParticle() {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() * 10 - 5),
+          y: 4,
+          radius: Math.random() * 2.5 + 1.5,
+          color: Math.random() > 0.4 ? '#00f2fe' : (Math.random() > 0.5 ? '#4facfe' : '#ffffff'),
+          vy: Math.random() * 3 + 2.5,
+          vx: (Math.random() - 0.5) * 2,
+          alpha: 1
+        });
+      }
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx;
+          p.alpha -= 0.04;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            i--;
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (isRocketingUp) {
+          spawnThrustParticle();
+          spawnThrustParticle();
+        }
+        requestAnimationFrame(renderParticles);
+      }
+      renderParticles();
+
+      let isStunned = false;
+      let isActing = false;
+      let floatTime = 0;
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let lastScrollY = window.scrollY;
+      let scrollTimeout;
+
+      function physicsLoop() {
+        if (!isStunned && !isActing) {
+          floatTime += 0.04;
+          const yOffset = Math.sin(floatTime) * 5;
+          physicsContainer.style.transform = `translateY(${yOffset}px)`;
+          platform.style.transform = `rotateX(65deg) scale(${1 + Math.sin(floatTime) * 0.04})`;
+        }
+        requestAnimationFrame(physicsLoop);
+      }
+      physicsLoop();
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (isStunned) return;
+
+        const rect = companion.getBoundingClientRect();
+        const botX = rect.left + rect.width / 2;
+        const botY = rect.top + rect.height / 2;
+
+        const deltaX = mouseX - botX;
+        const deltaY = mouseY - botY;
+
+        const tiltAmount = Math.max(-18, Math.min(18, deltaX / 25));
+
+        tiltContainer.style.transform = `rotate(${tiltAmount}deg)`;
+        head.style.transform = `translate(${Math.max(-7, Math.min(7, deltaX / 35))}px, ${Math.max(-5, Math.min(5, deltaY / 35))}px)`;
+      });
+
+      window.addEventListener('scroll', () => {
+        if (isStunned) return;
+
+        const currentScroll = window.scrollY;
+        const scrollDelta = currentScroll - lastScrollY;
+
+        platform.style.opacity = '0.2';
+        platform.style.transform = 'rotateX(65deg) scale(0.7)';
+
+        if (scrollDelta < -4) {
+          isRocketingUp = true;
+          faceFalling.classList.add('hidden');
+          faceNormal.classList.remove('hidden');
+
+          tiltContainer.style.transform = 'rotate(-14deg) translateY(-30px) scale(1.06)';
+          armLeft.style.transform = 'rotate(-55deg)';
+          armRight.style.transform = 'rotate(55deg)';
+          
+          jetFlame.style.opacity = '1';
+          jetFlame.style.height = '34px';
+          eyeL.setAttribute('ry', '9');
+          eyeR.setAttribute('ry', '9');
+
+        } else if (scrollDelta > 4) {
+          isRocketingUp = false;
+          faceNormal.classList.add('hidden');
+          faceFalling.classList.remove('hidden');
+
+          tiltContainer.style.transform = 'rotate(16deg) translateY(26px) scale(0.96)';
+          armLeft.style.transform = 'rotate(70deg)';
+          armRight.style.transform = 'rotate(-70deg)';
+          
+          jetFlame.style.opacity = '0';
+          jetFlame.style.height = '0px';
+        }
+
+        lastScrollY = currentScroll;
+        clearTimeout(scrollTimeout);
+
+        scrollTimeout = setTimeout(() => {
+          isRocketingUp = false;
+          faceFalling.classList.add('hidden');
+          faceNormal.classList.remove('hidden');
+
+          tiltContainer.style.transform = 'rotate(0deg) translateY(0px) scale(1)';
+          armLeft.style.transform = 'rotate(0deg)';
+          armRight.style.transform = 'rotate(0deg)';
+          jetFlame.style.opacity = '0';
+          eyeL.setAttribute('ry', '8');
+          eyeR.setAttribute('ry', '8');
+
+          platform.style.opacity = '1';
+          platform.style.transform = 'rotateX(65deg) scale(1)';
+        }, 180);
+      });
+
+      physicsContainer.addEventListener('click', () => {
+        if (isStunned) return;
+        isStunned = true;
+
+        platform.style.opacity = '0.1';
+        platform.style.transform = 'rotateX(65deg) scale(0.5)';
+
+        physicsContainer.style.transition = 'transform 0.38s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
+        physicsContainer.style.transform = 'translateY(-75px) scale(1.12)';
+        jetFlame.style.opacity = '1';
+        jetFlame.style.height = '40px';
+
+        setTimeout(() => {
+          physicsContainer.style.transition = 'transform 0.45s cubic-bezier(0.6, 0.04, 0.98, 0.33)';
+          physicsContainer.style.transform = 'translateY(16px) rotate(14deg)';
+          jetFlame.style.opacity = '0';
+
+          setTimeout(() => {
+            faceNormal.classList.add('hidden');
+            faceFalling.classList.add('hidden');
+            faceDizzy.classList.remove('hidden');
+            dizzyStars.classList.remove('hidden');
+            armLeft.style.transform = 'rotate(65deg)';
+            armRight.style.transform = 'rotate(65deg)';
+            platform.style.opacity = '0.9';
+
+            setTimeout(() => {
+              dizzyStars.classList.add('hidden');
+              faceDizzy.classList.add('hidden');
+              faceNormal.classList.remove('hidden');
+              physicsContainer.style.transition = 'transform 0.5s ease-out';
+              physicsContainer.style.transform = 'translateY(0px) rotate(0deg)';
+              armLeft.style.transform = 'rotate(0deg)';
+              armRight.style.transform = 'rotate(0deg)';
+              platform.style.opacity = '1';
+              platform.style.transform = 'rotateX(65deg) scale(1)';
+              isStunned = false;
+            }, 2000);
+
+          }, 420);
+        }, 360);
+      });
+
+      function triggerRandomBehavior() {
+        if (isStunned || isRocketingUp || isActing) {
+          setTimeout(triggerRandomBehavior, 5000);
+          return;
+        }
+
+        const actionRoll = Math.floor(Math.random() * 3);
+        isActing = true;
+
+        if (actionRoll === 0) {
+          armLeft.style.transform = 'rotate(-85deg) translate(6px, -12px)';
+          armRight.style.transform = 'rotate(85deg) translate(-6px, -12px)';
+          mouth.setAttribute('d', 'M 96 67 Q 100 60 104 67');
+
+          for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+              const heart = document.createElement('div');
+              heart.innerText = '💖';
+              heart.className = 'absolute text-base pointer-events-none';
+              heart.style.left = `${45 + Math.random() * 20}px`;
+              heart.style.top = '25px';
+              fxSpawner.appendChild(heart);
+
+              let elapsed = 0;
+              const heartTimer = setInterval(() => {
+                elapsed += 16;
+                heart.style.top = `${parseInt(heart.style.top) - 1.8}px`;
+                heart.style.opacity = `${1 - elapsed / 1100}`;
+                if (elapsed >= 1100) {
+                  clearInterval(heartTimer);
+                  heart.remove();
+                }
+              }, 16);
+            }, i * 260);
+          }
+
+          setTimeout(() => {
+            armLeft.style.transform = 'rotate(0deg)';
+            armRight.style.transform = 'rotate(0deg)';
+            mouth.setAttribute('d', 'M 94 66 Q 100 72 106 66');
+            isActing = false;
+          }, 1600);
+
+        } else if (actionRoll === 1) {
+          physicsContainer.style.transition = 'transform 0.85s cubic-bezier(0.4, 0.2, 0.2, 1)';
+          physicsContainer.style.transform = 'translateY(-30px) rotate(-360deg)';
+
+          setTimeout(() => {
+            physicsContainer.style.transition = 'none';
+            physicsContainer.style.transform = 'translateY(0px) rotate(0deg)';
+            isActing = false;
+          }, 900);
+
+        } else {
+          let waveCycles = 0;
+          const waveInterval = setInterval(() => {
+            armLeft.style.transform = waveCycles % 2 === 0 ? 'rotate(-60deg)' : 'rotate(-95deg)';
+            armRight.style.transform = waveCycles % 2 === 0 ? 'rotate(95deg)' : 'rotate(60deg)';
+            waveCycles++;
+            if (waveCycles >= 6) {
+              clearInterval(waveInterval);
+              armLeft.style.transform = 'rotate(0deg)';
+              armRight.style.transform = 'rotate(0deg)';
+              isActing = false;
+            }
+          }, 130);
+        }
+
+        setTimeout(triggerRandomBehavior, 9000 + Math.random() * 6000);
+      }
+      setTimeout(triggerRandomBehavior, 7000);
+
+    })();
+  </script>
+
+</body>
+</html>
