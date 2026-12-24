@@ -447,8 +447,8 @@
           <h4 class="font-display text-xl sm:text-2xl font-bold text-[#12151f] mt-3 mb-3">AI Business Development Assistant</h4>
           <p class="text-slate-700 text-sm leading-relaxed mb-4">Document intelligence app with dual-pane PDF rendering and hybrid retrieval that pairs vector search with keyword matching through Reciprocal Rank Fusion.</p>
           <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4 mb-6">
-            <li>1.00 Context Recall, 0.90 Answer Relevancy and 0.83 Faithfulness on an offline LLM-as-a-Judge harness.</li>
-            <li>Strict prompt rules to reduce hallucination on dense financial filings.</li>
+            <li>1.00 Context Recall, 0.90 Answer Relevancy and 0.83 Faithfulness on an offline LLM-as-a-Judge harness, tested on the Zomato Q3 FY23 shareholder letter.</li>
+            <li>Strict prompt rules to reduce hallucination.</li>
           </ul>
           <div class="flex flex-wrap gap-2 text-xs font-mono font-semibold text-[#5434d6] mb-6">
             <span class="px-2.5 py-1 rounded-lg liquid-chip">LangChain</span>
@@ -592,9 +592,9 @@
               <h3 class="font-display text-lg font-bold text-[#12151f] mt-1">AI Data Analyst Intern</h3>
               <div class="text-xs text-slate-600 font-medium mb-3">InAmigos Foundation (Remote)</div>
               <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
-                <li>Evaluated donor acquisition trends and retention metrics to formulate 5 actionable NGO growth strategies.</li>
-                <li>Audited and normalized survey datasets across 7 sections, ensuring 100% data integrity.</li>
-                <li>Authored structured executive reports adopted for subsequent funding and operational cycles.</li>
+                <li>Studied donor acquisition and retention trends and suggested 5 growth strategies.</li>
+                <li>Cleaned and checked survey data across 7 sections before analysis.</li>
+                <li>Wrote a social impact report and other reports used in later funding and operations work.</li>
               </ul>
             </div>
           </div>
@@ -675,7 +675,7 @@
   </main>
 
   <footer class="border-t border-slate-900/10 pt-8 pb-24 sm:pb-16 px-4 text-center text-xs text-slate-600 font-medium relative z-10">
-    © 2026 Chilukamarri Vignesh Chary. Built for speed and high-level polish.
+    © 2026 Chilukamarri Vignesh Chary.
   </footer>
 
   <!-- ============================================================== -->
@@ -1045,7 +1045,7 @@
         id: 'rag',
         weightBoostWords: ['rag', 'retrieval', 'hybrid', 'rrf', 'langchain', 'chromadb', 'groq', 'document', 'faithfulness', 'recall'],
         tokens: ['rag', 'hybrid', 'retrieval', 'rrf', 'langchain', 'chromadb', 'groq', 'assistant', 'document', 'pdf', 'llm', 'judge', 'recall', 'hallucination', 'relevancy', 'faithfulness'],
-        reply: "Vignesh built an AI Business Development Assistant featuring a Hybrid RAG engine (combining dense vectors + sparse lexical search via RRF) using LangChain, ChromaDB, and Groq with dual-pane PDF rendering. It scored 1.00 Context Recall and 0.90 Answer Relevancy on dense financial filings using an offline LLM-as-a-Judge harness."
+        reply: "Vignesh built an AI Business Development Assistant featuring a Hybrid RAG engine (combining dense vectors + sparse lexical search via RRF) using LangChain, ChromaDB, and Groq with dual-pane PDF rendering. It scored 1.00 Context Recall and 0.90 Answer Relevancy on an offline LLM-as-a-Judge harness, tested on the Zomato Q3 FY23 shareholder letter."
       },
       {
         id: 'sql',
@@ -1057,13 +1057,13 @@
         id: 'powerbi',
         weightBoostWords: ['zomato', 'powerbi', 'dashboard', 'dax', 'tableau', 'bi'],
         tokens: ['zomato', 'powerbi', 'power bi', 'dashboard', 'dax', 'tableau', 'restaurant', 'visualization', 'visual', 'analytics dashboard', 'drill-through', 'power query'],
-        reply: "Vignesh designed an interactive Power BI dashboard tracking 8,743 restaurants across cities. He formulated custom DAX measures for dynamic market share and pricing distribution, and cleaned multimodal records using Power Query to boost baseline data accuracy by 25%."
+        reply: "Vignesh designed an interactive Power BI dashboard tracking 8,743 restaurants across cities. He formulated custom DAX measures for dynamic market share and pricing distribution, and cleaned restaurant records using Power Query."
       },
       {
         id: 'experience',
         weightBoostWords: ['intern', 'internship', 'inamigos', 'experience', 'work', 'job', 'foundation'],
         tokens: ['experience', 'intern', 'internship', 'inamigos', 'work', 'job', 'company', 'foundation', 'ngo', 'role', 'history'],
-        reply: "Vignesh completed an AI Data Analyst Internship at InAmigos Foundation (Remote). He normalized survey datasets across 7 sections with 100% data integrity, evaluated donor acquisition and retention trends, and wrote executive reports used in later funding and operational cycles."
+        reply: "Vignesh completed an AI Data Analyst Internship at InAmigos Foundation (Remote). He studied donor acquisition and retention trends and suggested 5 growth strategies, cleaned and checked survey data across 7 sections before analysis, and wrote a social impact report and other reports used in later funding and operations work."
       },
       {
         id: 'skills',
